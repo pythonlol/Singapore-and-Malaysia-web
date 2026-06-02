@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新加坡·马来西亚家庭旅行攻略</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sg-red: #ED2939;
+            --sg-white: #FFFFFF;
+            --my-yellow: #FFCC00;
+            --my-red: #CC0000;
+            --my-blue: #000088;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        /* ===== 顶部横幅 ===== */
+        .hero {
+            background: linear-gradient(135deg, #ED2939 0%, #FF6B6B 50%, #FFCC00 100%);
+            color: white;
+            padding: 80px 20px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .hero .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .hero .dates {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 24px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-weight: 500;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* ===== 导航栏 ===== */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 0 20px;
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .nav-inner::-webkit-scrollbar { display: none; }
+        .nav-btn {
+            flex-shrink: 0;
+            padding: 14px 20px;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .nav-btn:hover { color: var(--sg-red); }
+        .nav-btn.active {
+            color: var(--sg-red);
+            font-weight: 700;
+        }
+        .nav-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            width: 60%;
+            height: 3px;
+            background: var(--sg-red);
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* ===== 页面容器 ===== */
+        .page {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            animation: fadeIn 0.4s ease;
+        }
+        .page.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-desc {
+            color: #888;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        /* ===== 行程总览 - 时间线 ===== */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--sg-red), var(--my-yellow));
+            border-radius: 3px;
+        }
+        .day-block {
+            position: relative;
+            margin-bottom: 32px;
+            padding-left: 24px;
+        }
+        .day-block::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--sg-red);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--sg-red);
+        }
+        .day-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .day-badge {
+            background: var(--sg-red);
+            color: white;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .day-badge.my {
+            background: var(--my-blue);
+        }
+        .day-location {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .day-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .day-tag {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .day-tag .icon { font-size: 1rem; }
+
+        /* ===== 景点卡片 ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .spot-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .spot-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .spot-header {
+            padding: 20px 20px 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .spot-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .spot-name .flag { font-size: 1.3rem; }
+        .spot-intro {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+        .spot-body {
+            padding: 16px 20px;
+        }
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .info-row:last-child { margin-bottom: 0; }
+        .info-icon {
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+        .info-label {
+            color: #999;
+            font-size: 0.8rem;
+            margin-bottom: 2px;
+        }
+        .info-value {
+            color: #333;
+            font-weight: 500;
+        }
+        .info-value.price-free { color: #2ecc71; font-weight: 700; }
+        .info-value.price-paid { color: var(--sg-red); font-weight: 700; }
+        .spot-footer {
+            padding: 12px 20px 16px;
+            background: #fafafa;
+            font-size: 0.85rem;
+            color: #888;
+        }
+        .spot-footer strong {
+            color: var(--sg-red);
+        }
+
+        /* ===== 实用信息 ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .info-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .info-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .info-card-title .emoji { font-size: 1.4rem; }
+        .info-list { list-style: none; }
+        .info-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.9rem;
+        }
+        .info-list li:last-child { border-bottom: none; }
+        .info-list .label {
+            color: #888;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .info-list .value {
+            color: #333;
+            font-weight: 500;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #fff5f5 0%, #fff9e6 100%);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+            border: 1px solid rgba(237, 41, 57, 0.1);
+        }
+        .highlight-box p {
+            font-size: 0.85rem;
+            color: #666;
+            margin: 0;
+        }
+        .rate-calculator {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .rate-calculator input {
+            width: 100px;
+            padding: 10px 14px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            text-align: center;
+        }
+        .rate-calculator .equals {
+            color: #888;
+            font-weight: 700;
+        }
+        .rate-result {
+            background: var(--dark);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* ===== 页脚 ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #aaa;
+            font-size: 0.85rem;
+            background: white;
+            margin-top: 40px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .footer .heart {
+            color: var(--sg-red);
+            animation: heartbeat 1.5s infinite;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 768px) {
+            .hero { padding: 60px 20px 70px; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .timeline { padding-left: 20px; }
+            .day-block { padding-left: 16px; }
+            .rate-calculator { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部横幅 -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>🇸🇬 新加坡 · 马来西亚 🇲🇾</h1>
+            <p class="subtitle">一场关于花园城市、热带海岛与南洋旧梦的家庭旅行</p>
+            <div class="dates">📅 新加坡3日 + 吉隆坡 + 马六甲 + 槟城</div>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <button class="nav-btn active" data-page="overview">📋 行程总览</button>
+            <button class="nav-btn" data-page="singapore">🇸🇬 新加坡</button>
+            <button class="nav-btn" data-page="kl">🇲🇾 吉隆坡</button>
+            <button class="nav-btn" data-page="malacca">🇲🇾 马六甲</button>
+            <button class="nav-btn" data-page="penang">🇲🇾 槟城</button>
+            <button class="nav-btn" data-page="tips">🎒 实用信息</button>
+        </div>
+    </nav>
+
+    <!-- ===== 行程总览 ===== -->
+    <section class="page active" id="overview">
+        <h2 class="section-title">📋 行程总览</h2>
+        <p class="section-desc">先把握整体节奏，再深入每个城市的精彩细节</p>
+
+        <div class="timeline">
+            <div class="day-block">
+                <div class="day-header">
+                    <span class="day-badge">DAY 1</span>
+                    <span class="day-location">新加坡 · 滨海湾核心区</span>
+                </div>
+                <div class="day-tags">
+                    <span class="day-tag"><span class="icon">🦁</span>鱼尾狮公园</span>
+                    <span class="day-tag"><span class="icon">🌳</span>滨海湾花园</span>
+                    <span class="day-tag"><span class="icon">🏨</span>滨海湾金沙</span>
+                    <span class="day-tag"><span class="icon">🌃</span>克拉码头夜景</span>
+                </div>
+            </div>
+
+            <div class="day-block">
+                <div class="day-header">
+                    <span class="day-badge">DAY 2</span>
+                    <span class="day-location">新加坡 · 圣淘沙岛</span>
+                </div>
+                <div class="day-tags">
+                    <span class="day-tag"><span class="icon">🎢</span>环球影城</span>
+                    <span class="day-tag"><span class="icon">🐠</span>S.E.A.海洋馆</span>
+                    <span class="day-tag"><span class="icon">🏖️</span>西乐索海滩</span>
+                    <span class="day-tag"><span class="icon">🌉</span>亚洲最南端</span>
+                    <span class="day-tag"><span class="icon">🎆</span>时光之翼</span>
+                </div>
+            </div>
+
+            <div class="day-block">
+                <div class="day-header">
+                    <span class="day-badge">DAY 3</span>
+                    <span class="day-location">新加坡 · 文化与购物</span>
+                </div>
+                <div class="day-tags">
+                    <span class="day-tag"><span class="icon">🏮</span>牛车水</span>
+                    <span class="day-tag"><span class="icon">🍜</span>麦士威熟食中心</span>
+                    <span class="day-tag"><span class="icon">🎨</span>哈芝巷</span>
+                    <span class="day-tag"><span class="icon">🛍️</span>乌节路</span>
+                    <span class="day-tag"><span class="icon">✈️</span>星耀樟宜</span>
+                </div>
+            </div>
+
+            <div class="day-block">
+                <div class="day-header">
+                    <span class="day-badge my">DAY 4</span>
+                    <span class="day-location">吉隆坡 · 城市地标</span>
+                </div>
+                <div class="day-tags">
+                    <span class="day-tag"><span class="icon">🏛️</span>独立广场</span>
+                    <span class="day-tag"><span class="icon">🏙️</span>双子塔</span>
+                    <span class="day-tag"><span class="icon">🛕</span>黑风洞</span>
+                    <span class="day-tag"><span class="icon">🍢</span>阿罗街夜市</span>
+                </div>
+            </div>
+
+            <div class="day-block">
+                <div class="day-header">
+                    <span class="day-badge my">DAY 5</span>
+                    <span class="day-location">马六甲 · 古城漫步</span>
+                </div>
+                <div class="day-tags">
+                    <span class="day-tag"><span class="icon">🏠</span>荷兰红屋</span>
+                    <span class="day-tag"><span class="icon">🚢</span>马六甲河畔</span>
+                    <span class="day-tag"><span class="icon">⛪</span>圣保罗教堂</span>
+                    <span class="day-tag"><span class="icon">🌙</span>鸡场街夜市</span>
+                </div>
+            </div>
+
+            <div class="day-block">
+                <div class="day-header">
+                    <span class="day-badge my">DAY 6-7</span>
+                    <span class="day-location">槟城 · 文艺与美食</span>
+                </div>
+                <div class="day-tags">
+                    <span class="day-tag"><span class="icon">🎨</span>乔治市壁画街</span>
+                    <span class="day-tag"><span class="icon">🌉</span>姓氏桥</span>
+                    <span class="day-tag"><span class="icon">⛰️</span>升旗山</span>
+                    <span class="day-tag"><span class="icon">🍜</span>汕头街夜市</span>
+                    <span class="day-tag"><span class="icon">🙏</span>极乐寺</span>
+                    <span class="day-tag"><span class="icon">🏖️</span>巴都丁宜海滩</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 新加坡 ===== -->
+    <section class="page" id="singapore">
+        <h2 class="section-title">🇸🇬 新加坡 · Singapore</h2>
+        <p class="section-desc">花园城市的精华三日，从地标打卡到圣淘沙狂欢</p>
+
+        <h3 style="margin: 32px 0 16px; font-size: 1.2rem;">📍 Day 1 · 滨海湾核心区</h3>
+        <div class="cards-grid">
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🦁</span>鱼尾狮公园 Merlion Park</div>
+                    <div class="spot-intro">新加坡的国家标志，必打卡的喷水星狮雕像。可以拍到鱼尾狮与金沙酒店同框的经典照片。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">全天开放</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：清晨或傍晚去，光线好且人较少。晚上有灯光秀 backdrop。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🌳</span>滨海湾 Gardens by the Bay</div>
+                    <div class="spot-intro">未来感十足的超级树、云雾林和花穹温室。新加坡"花园城市"名片的最高体现。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-paid">云雾林+花穹联票约 32 SGD<br>超级树空中走廊约 14 SGD</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">9:00 - 21:00（最后入场 20:30）</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>注意</strong>：室内温室温度较低（18-23°C），建议带薄外套。超级树灯光秀 19:45 / 20:45。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🏨</span>滨海湾金沙 Marina Bay Sands</div>
+                    <div class="spot-intro">三塔楼顶部的空中花园和无边泳池是标志性景观，即使不住酒店也可购票登顶。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-paid">空中花园观景台约 26 SGD<br>（无边泳池仅限住客）</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">11:00 - 21:00</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：傍晚登顶，同时欣赏日落和夜景。楼下有大型购物中心和赌场。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🌃</span>克拉码头 Clarke Quay</div>
+                    <div class="spot-intro">新加坡河畔的彩色仓库建筑群，夜晚变身为酒吧和餐厅聚集地，氛围感极佳。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费（餐饮另计）</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">全天开放，傍晚后最热闹</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：沿河散步拍照即可，不必一定进酒吧。珍宝海鲜楼在此有分店。</div>
+            </div>
+        </div>
+
+        <h3 style="margin: 32px 0 16px; font-size: 1.2rem;">📍 Day 2 · 圣淘沙岛 Sentosa</h3>
+        <div class="cards-grid">
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🎢</span>新加坡环球影城 USS</div>
+                    <div class="spot-intro">东南亚唯一的环球影城，7大主题区。变形金刚、木乃伊复仇记是必玩项目。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-paid">成人约 82 SGD，建议提前网上购票</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">11:00 - 18:00（周末可能延长）</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>注意</strong>：周末人很多，建议买Express Pass。带雨衣（部分项目会湿身）。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🐠</span>S.E.A.海洋馆</div>
+                    <div class="spot-intro">全球最大的水族馆之一，拥有超过10万只海洋生物，巨型观景窗非常震撼。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-paid">成人约 41 SGD</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">10:00 - 17:00</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：适合全家老小，游玩约2-3小时。可与环球影城安排在一天。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🏖️</span>西乐索海滩 Siloso Beach</div>
+                    <div class="spot-intro">圣淘沙岛上最受欢迎的海滩，沙滩排球、皮划艇等水上活动丰富。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">全天开放</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：带上泳衣和防晒。海滩边有免费淋浴设施。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🌉</span>亚洲最南端吊桥</div>
+                    <div class="spot-intro">位于巴拉湾海滩，走过吊桥就踏上了亚洲大陆最南端的袖珍小岛。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">全天开放</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：拍照打卡点，人不多，适合夕阳时分前往。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🎆</span>时光之翼 Wings of Time</div>
+                    <div class="spot-intro">圣淘沙海滩上的夜间水舞灯光秀，喷泉、激光与烟火的结合，非常浪漫。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-paid">约 18 SGD 起</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">演出时间</div><div class="info-value">19:40 / 20:40（以当日为准）</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：提前订票选座位。带驱蚊液，海边蚊子多。</div>
+            </div>
+        </div>
+
+        <h3 style="margin: 32px 0 16px; font-size: 1.2rem;">📍 Day 3 · 文化与购物</h3>
+        <div class="cards-grid">
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🏮</span>牛车水 Chinatown</div>
+                    <div class="spot-intro">新加坡的唐人街，佛牙寺龙华院是亮点，周边美食和小商品摊位林立。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费（佛牙寺免费）</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">佛牙寺 7:00 - 17:00</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：佛牙寺金碧辉煌，内部不可穿短裤/背心。附近天天海南鸡饭很有名。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🍜</span>麦士威熟食中心</div>
+                    <div class="spot-intro">新加坡最负盛名的小贩中心之一，汇集了天天海南鸡饭、老伴豆花等米其林推荐美食。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">人均消费</div><div class="info-value price-paid">5-10 SGD</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">8:00 - 22:00（各摊位不同）</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>注意</strong>：海南鸡饭排队很长，建议10:30或14:00去避开高峰。只收现金！</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🎨</span>哈芝巷 Haji Lane</div>
+                    <div class="spot-intro"> narrow 的巷子里布满了涂鸦墙、独立设计师店铺和咖啡馆，拍照圣地。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">店铺约 11:00 - 20:00</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：上午去光线好且人少。苏丹回教堂就在附近，可一起参观。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🛍️</span>乌节路 Orchard Road</div>
+                    <div class="spot-intro">新加坡最繁华的购物街，从奢侈品到高街品牌应有尽有，ION Orchard是地标商场。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费（购物另计）</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">10:00 - 22:00</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：游客可办理退税（GST Refund）。商场空调很冷，带外套。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">✈️</span>星耀樟宜 Jewel Changi</div>
+                    <div class="spot-intro">位于樟宜机场内的商业综合体，拥有世界最高的室内瀑布「雨漩涡」和森林谷。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">商场免费<br>星空花园约 8 SGD</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">全天（瀑布 8:00 - 00:00）</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：建议航班当天提前3-4小时去，值机后逛。晚上瀑布有灯光秀。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 吉隆坡 ===== -->
+    <section class="page" id="kl">
+        <h2 class="section-title">🇲🇾 吉隆坡 · Kuala Lumpur</h2>
+        <p class="section-desc">现代摩天楼与殖民建筑交织的多元文化之都</p>
+
+        <div class="cards-grid">
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🏛️</span>独立广场 Dataran Merdeka</div>
+                    <div class="spot-intro">马来西亚独立的象征，周围环绕着苏丹阿都沙末大厦等殖民时期建筑，草坪开阔。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">全天开放</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：傍晚时分光线最美，可连同周边建筑一起拍照。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🏙️</span>双子塔 Petronas Towers</div>
+                    <div class="spot-intro"> Kuala Lumpur 的地标，曾经的世界最高双子楼。空中走廊和观景台可俯瞰全城。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-paid">Skybridge + 观景台约 35 MYR<br>（周一闭馆，限流建议提前订票）</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">周二 - 周日 9:00 - 21:00<br>周一闭馆</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：楼下的 KLCC 公园有音乐喷泉，晚上拍摄双子塔倒影的最佳位置。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🛕</span>黑风洞 Batu Caves</div>
+                    <div class="spot-intro">印度教圣地，巨大的穆卢干金色神像矗立在 272 级彩虹阶梯脚下，洞穴内部别有洞天。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费（洞穴内部分区域收费）</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">6:00 - 21:00</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">⚠️ <strong>注意</strong>：必须穿长裤/长裙（膝盖以下），否则需租用围裙。猴子会抢食物，小心随身物品！</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🍢</span>阿罗街夜市 Jalan Alor</div>
+                    <div class="spot-intro"> Kuala Lumpur 最著名的美食街，汇集了马来西亚各式街头小吃和海鲜大排档。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费（餐饮另计）</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">17:00 - 凌晨 3:00</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>推荐</strong>：黄亚华小食店的烤鸡翅、猫山王榴莲。注意保管钱包。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🏮</span>茨厂街 Petaling Street</div>
+                    <div class="spot-intro">吉隆坡的唐人街，充满怀旧气息的骑楼建筑，可以淘到各种平价商品和品尝中式美食。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">8:00 - 22:00</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：砍价从半价开始。罗汉果龙眼冰糖炖冬瓜是招牌饮品。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 马六甲 ===== -->
+    <section class="page" id="malacca">
+        <h2 class="section-title">🇲🇾 马六甲 · Malacca</h2>
+        <p class="section-desc">联合国教科文组织世界遗产，一座活着的历史博物馆</p>
+
+        <div class="cards-grid">
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🏠</span>荷兰红屋 Stadthuys</div>
+                    <div class="spot-intro">东南亚最古老的荷兰殖民建筑，标志性的红色外墙和钟塔是马六甲的象征。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">外观免费<br>博物馆内部约 5 MYR</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">9:00 - 17:30</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：广场上的花车装饰很夸张，可以坐但价格要砍。旁边就是基督教堂。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🚢</span>马六甲河畔 Melaka River</div>
+                    <div class="spot-intro">穿城而过的古运河，两岸遍布色彩斑斓的壁画和殖民建筑，乘船游览别有风情。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">河岸免费<br>游船约 25 MYR</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">全天（游船约 9:00 - 23:00）</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：傍晚乘船最佳，两岸灯光亮起后非常浪漫。步行河岸也很有意思。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">⛪</span>圣保罗教堂遗址</div>
+                    <div class="spot-intro">建于1521年的葡萄牙教堂遗迹，位于圣保罗山顶，可以俯瞰马六甲全城。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">9:00 - 17:30</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：需爬一小段山路，穿舒适的鞋。山下的圣地亚哥古城门也值得拍照。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🌙</span>鸡场街夜市 Jonker Walk</div>
+                    <div class="spot-intro">马六甲最著名的夜市，周五至周日晚上封路摆摊，美食、手工艺品、古董云集。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">周五 - 周日 17:00 - 00:00</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>推荐</strong>：古城鸡饭粒、沙爹朱律（Satay Celup）。只有周末才有夜市！</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 槟城 ===== -->
+    <section class="page" id="penang">
+        <h2 class="section-title">🇲🇾 槟城 · Penang</h2>
+        <p class="section-desc">南洋风情与街头艺术的完美融合，马来西亚的美食天堂</p>
+
+        <div class="cards-grid">
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🎨</span>乔治市壁画街</div>
+                    <div class="spot-intro">散落在乔治市老街巷中的数十幅街头壁画，既有 Ernest Zacharevic 的经典作品，也有铁艺漫画。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">全天开放</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：租一辆自行车慢慢找壁画，或在机场拿免费地图。注意防晒！</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🌉</span>姓氏桥 Clan Jetties</div>
+                    <div class="spot-intro">建于海上的高脚木屋村落，其中「姓周桥」最为著名，是电影《初恋红豆冰》取景地。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">9:00 - 21:00</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：日落时分最美。桥上有很多卖纪念品的小摊，价格不贵。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">⛰️</span>升旗山 Penang Hill</div>
+                    <div class="spot-intro">乘坐东南亚最古老的缆车轨道铁路上山，山顶可俯瞰槟城全景，气温凉爽。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-paid">往返缆车约 30 MYR<br>（快速通道约 80 MYR）</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">6:30 - 23:00<br>（末班下山约 22:00）</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：上午去人少且云雾缭绕很美。山顶有印度庙和观景餐厅。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🍜</span>汕头街美食夜市</div>
+                    <div class="spot-intro">槟城最 legendary 的夜市之一，天皇鸡脚粿条汤、四果汤、鸭粥粿汁是必吃。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">人均消费</div><div class="info-value price-paid">10-20 MYR</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">约 18:00 - 00:00</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>推荐</strong>：天皇鸡脚非常软糯，四果汤清甜解暑。早点去，热门摊位很快卖完。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🙏</span>极乐寺 Kek Lok Si</div>
+                    <div class="spot-intro">东南亚最大的佛教寺庙之一，拥有七层万佛宝塔和巨大的观音铜像，建筑华丽壮观。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">寺庙免费<br>缆车和塔内约 6 MYR</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">7:00 - 17:30</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：春节期间有盛大灯会。可坐缆车上山看巨型观音像。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">🏖️</span>巴都丁宜海滩 Batu Ferringhi</div>
+                    <div class="spot-intro">槟城最受欢迎的海滩，沙滩绵延，水上活动丰富，傍晚有海边夜市。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">全天开放</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：可体验降落伞、摩托艇。晚上的夜市卖当地手工艺品和小吃。</div>
+            </div>
+
+            <div class="spot-card">
+                <div class="spot-header">
+                    <div class="spot-name"><span class="flag">💕</span>爱情巷 Love Lane</div>
+                    <div class="spot-intro">充满文艺气息的小巷，两旁是殖民时期的老房子，如今改建成咖啡馆、民宿和酒吧。</div>
+                </div>
+                <div class="spot-body">
+                    <div class="info-row">
+                        <span class="info-icon">🎫</span>
+                        <div><div class="info-label">门票</div><div class="info-value price-free">免费</div></div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-icon">🕐</span>
+                        <div><div class="info-label">营业时间</div><div class="info-value">全天开放</div></div>
+                    </div>
+                </div>
+                <div class="spot-footer">💡 <strong>建议</strong>：适合午后喝咖啡发呆。附近有很多 vintage 店和画廊。</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 实用信息 ===== -->
+    <section class="page" id="tips">
+        <h2 class="section-title">🎒 实用信息</h2>
+        <p class="section-desc">行前必读，让旅程更安心</p>
+
+        <div class="info-grid">
+            <!-- 签证信息 -->
+            <div class="info-card">
+                <div class="info-card-title"><span class="emoji">📄</span>签证与入境</div>
+                <ul class="info-list">
+                    <li>
+                        <span class="label">🇨🇳 🇸🇬 中国 → 新加坡</span>
+                        <span class="value">免签30天！持普通护照即可入境</span>
+                    </li>
+                    <li>
+                        <span class="label">🇨🇳 🇲🇾 中国 → 马来西亚</span>
+                        <span class="value">免签30天！需提前3天填MDAC电子入境卡</span>
+                    </li>
+                    <li>
+                        <span class="label">🛃 入境准备</span>
+                        <span class="value">护照有效期≥6个月、往返机票、酒店预订单、旅行保险</span>
+                    </li>
+                    <li>
+                        <span class="label">🚫 禁带物品</span>
+                        <span class="value">口香糖（新加坡）、过量香烟、生鲜食品</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 汇率换算 -->
+            <div class="info-card">
+                <div class="info-card-title"><span class="emoji">💱</span>汇率换算（参考）</div>
+                <ul class="info-list">
+                    <li>
+                        <span class="label">🇸🇬 新加坡币 SGD</span>
+                        <span class="value">1 新币 ≈ 5.3 人民币</span>
+                    </li>
+                    <li>
+                        <span class="label">🇲🇾 马来西亚币 MYR</span>
+                        <span class="value">1 马币 ≈ 1.6 人民币</span>
+                    </li>
+                </ul>
+                <div class="highlight-box">
+                    <p>💡 快速心算：新币 × 5 ≈ 人民币；马币 ÷ 2 × 3 ≈ 人民币</p>
+                </div>
+                <div style="margin-top: 16px;">
+                    <div class="info-label" style="margin-bottom: 8px;">实时换算小工具：</div>
+                    <div class="rate-calculator">
+                        <input type="number" id="sgdInput" placeholder="新币" oninput="convertRate()">
+                        <span style="color: #888;">SGD</span>
+                        <span class="equals">=</span>
+                        <div class="rate-result" id="sgdResult">-</div>
+                    </div>
+                    <div class="rate-calculator" style="margin-top: 8px;">
+                        <input type="number" id="myrInput" placeholder="马币" oninput="convertRate()">
+                        <span style="color: #888;">MYR</span>
+                        <span class="equals">=</span>
+                        <div class="rate-result" id="myrResult">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 交通指南 -->
+            <div class="info-card">
+                <div class="info-card-title"><span class="emoji">🚇</span>交通指南</div>
+                <ul class="info-list">
+                    <li>
+                        <span class="label">🇸🇬 新加坡地铁 MRT</span>
+                        <span class="value">买 EZ-Link 卡或 Tourist Pass（1-3日无限乘）</span>
+                    </li>
+                    <li>
+                        <span class="label">🇸🇬 打车</span>
+                        <span class="value">Grab 最常用，可绑支付宝/信用卡</span>
+                    </li>
+                    <li>
+                        <span class="label">🇲🇾 城际交通</span>
+                        <span class="value">吉隆坡 ↔ 马六甲：大巴约 2h（12 MYR）<br>吉隆坡 ↔ 槟城：飞机约 1h / 大巴约 5h</span>
+                    </li>
+                    <li>
+                        <span class="label">🇲🇾 当地交通</span>
+                        <span class="value">Grab 为主，槟城可租摩托车/自行车</span>
+                    </li>
+                    <li>
+                        <span class="label">✈️ 机票建议</span>
+                        <span class="value">国内飞新加坡，槟城飞回（或反之），不走回头路</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 紧急联系 -->
+            <div class="info-card">
+                <div class="info-card-title"><span class="emoji">🆘</span>紧急联系电话</div>
+                <ul class="info-list">
+                    <li>
+                        <span class="label">🇸🇬 新加坡报警 / 急救</span>
+                        <span class="value" style="font-size: 1.1rem; color: var(--sg-red);">999</span>
+                    </li>
+                    <li>
+                        <span class="label">🇲🇾 马来西亚报警 / 急救</span>
+                        <span class="value" style="font-size: 1.1rem; color: var(--sg-red);">999</span>
+                    </li>
+                    <li>
+                        <span class="label">🇨🇳 中国驻新加坡大使馆</span>
+                        <span class="value">+65-6471 2117</span>
+                    </li>
+                    <li>
+                        <span class="label">🇨🇳 中国驻马来西亚大使馆</span>
+                        <span class="value">+60-3-2164 5301</span>
+                    </li>
+                    <li>
+                        <span class="label">全球领保热线</span>
+                        <span class="value">+86-10-12308</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 出行Tips -->
+            <div class="info-card">
+                <div class="info-card-title"><span class="emoji">💡</span>温馨 Tips</div>
+                <ul class="info-list">
+                    <li>
+                        <span class="label">🌡️ 天气</span>
+                        <span class="value">全年热带气候，28-32°C，随身携带雨伞（雷阵雨多）</span>
+                    </li>
+                    <li>
+                        <span class="label">🔌 插座</span>
+                        <span class="value">英标三孔（220V），记得带转换插头</span>
+                    </li>
+                    <li>
+                        <span class="label">💰 支付方式</span>
+                        <span class="value">新加坡支付宝/微信普及；马来西亚多收现金，备好马币</span>
+                    </li>
+                    <li>
+                        <span class="label">📱 网络</span>
+                        <span class="value">提前淘宝买东南亚多国通用电话卡</span>
+                    </li>
+                    <li>
+                        <span class="label">🍴 饮食</span>
+                        <span class="value">东南亚美食偏辣，肠胃敏感者备药。小费非强制。</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>用 <span class="heart">❤️</span> 为家人制作的旅行攻略 · 祝旅途愉快！</p>
+        <p style="margin-top: 6px; font-size: 0.75rem;">信息更新于 2026年6月 · 门票价格仅供参考，以现场为准</p>
+    </footer>
+
+    <script>
+        // 导航切换
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const pages = document.querySelectorAll('.page');
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.page;
+                navBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                pages.forEach(p => p.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // 汇率换算
+        function convertRate() {
+            const sgd = parseFloat(document.getElementById('sgdInput').value);
+            const myr = parseFloat(document.getElementById('myrInput').value);
+            document.getElementById('sgdResult').textContent = sgd ? '¥' + (sgd * 5.3).toFixed(1) : '-';
+            document.getElementById('myrResult').textContent = myr ? '¥' + (myr * 1.6).toFixed(1) : '-';
+        }
+    </script>
+</body>
+</html>
